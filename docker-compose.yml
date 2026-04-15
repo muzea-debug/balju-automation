@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  발주자동화:
+    build: .
+    container_name: 발주자동화
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./assets:/app/assets
+    restart: always
+    environment:
+      - PYTHONUNBUFFERED=1
