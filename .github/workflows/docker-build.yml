@@ -1,4 +1,4 @@
-name: Docker Build & Push
+name: Docker Build & Export
 
 on:
   push:
@@ -11,15 +11,14 @@ jobs:
       - name: 코드 체크아웃
         uses: actions/checkout@v4
 
-      - name: Docker Hub 로그인
-        uses: docker/login-action@v3
-        with:
-          username: muzea
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: 이미지 빌드
+        run: docker build -t balju-automation:latest .
 
-      - name: 이미지 빌드 및 푸시
-        uses: docker/build-push-action@v5
+      - name: tar 파일로 저장
+        run: docker save -o balju-automation.tar balju-automation:latest
+
+      - name: 아티팩트 업로드
+        uses: actions/upload-artifact@v4
         with:
-          context: .
-          push: true
-          tags: muzea/balju-automation:latest
+          name: balju-automation-image
+          path: balju-automation.tar
